@@ -27,3 +27,6 @@ Publish substantive text, accessible tables, data-derived charts and approved im
 
 ## Minimal-link navigation
 Main navigation: Home (brand), About, Research, Learning, Progress, Portfolio, CV. Reports, Experiments, Publications, Updates and Archive are reached through Research records. Avoid repeated footer, download and cross-navigation link clusters. Place full content and media inline, keep only necessary navigation, attribution, GitHub profile in CV, and optional PDF copies in Reports. Preserve legacy originals.
+
+## Visual web portfolio
+Use the shared responsive visual design and inline concept illustrations, evidence charts, videos and learning roadmap. All original figures remain distinguishable from concept diagrams. No external CDN or animation dependencies. Keep dated results and preserve source data. Do not replace actual evidence with generated photos.
