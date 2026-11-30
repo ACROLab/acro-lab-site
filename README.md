@@ -30,3 +30,6 @@ Main navigation: Home (brand), About, Research, Learning, Progress, Portfolio, C
 
 ## Visual web portfolio
 Use the shared responsive visual design and inline concept illustrations, evidence charts, videos and learning roadmap. All original figures remain distinguishable from concept diagrams. No external CDN or animation dependencies. Keep dated results and preserve source data. Do not replace actual evidence with generated photos.
+
+## Editorial design standard
+Use a white background, dark navy hero and restrained teal accent, consistent typography and whitespace. Prefer open reading sections over nested cards, subtle borders over shadows, clear figure captions, and avoid repeating introductions, status labels, or placeholder cards. Preserve actual research content, evidence and navigation.
