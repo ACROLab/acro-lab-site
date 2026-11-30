@@ -15,3 +15,6 @@ GitHub Pages: Settings → Pages → Source → GitHub Actions. Pushes to main t
 
 ## Research integration
 Public-safe availability flags are stored in data/research.json. Never publish private PDF bytes, private links, IDs, raw logs, unpublished algorithms or personal information, including in Git history. Only individually approved public material may be linked. Original Google Sites and private research storage remain separate. A successful source read does not mean an experiment succeeded or is running. AI updates this projection with connected tools; GitHub Pages deploys main changes.
+
+## Original site archive
+`legacy/` preserves the user-supplied public extraction (2026-11-30): 10 page texts, 15 image assets, 3 MP4 videos and two embedded content sources. Do not delete or replace it in routine updates. Raw browser HTML with runtime metadata was intentionally excluded. Study code is downloadable text, not executable on this origin. Missing header image remains unverified. Original Google Sites is unchanged.

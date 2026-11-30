@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p _site
           cp *.html _site/
-          cp -R assets projects data _site/
+          cp -R assets projects data legacy _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
