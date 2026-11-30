@@ -1,0 +1,126 @@
+Autonomous Cooperative Robotics
+
+One Mission. Multiple Robots. Collective Intelligence.
+
+1. Research Vision
+
+Our goal is to develop an autonomous heterogeneous multi-robot system in which UAVs and diverse ground robots share information, make independent decisions, and cooperate as a unified intelligent team.
+
+드론과 다양한 지상 로봇들이 정보를 공유하고, 독립적으로 의사결정을 내리며, 하나의 지능형 팀처럼 유기적으로 협력하는 이기종 다중 로봇 자율 협력 시스템을 개발하는 것을 목표로 합니다.
+
+By integrating aerial perception, decentralized decision-making, and cooperative intelligence, we aim to enable robots to collaboratively perform complex missions in disaster environments.
+
+공중 상황 인식, 분산형 의사결정, 협력 지능을 결합하여 여러 로봇이 재난 환경에서 복잡한 임무를 자율적으로 협력하여 수행하도록 하는 것을 목표로 합니다.
+
+2. System Overview
+
+UAV — Global Situational Awareness
+
+드론 — 통합 상황 인식
+
+Aerial monitoring and environmental perception
+공중에서 재난 현장 관측 및 환경 인식
+
+Detection of obstacles, hazardous areas, and potential survivors
+장애물, 위험 지역 및 생존자 후보 위치 탐지
+
+Real-time information sharing with ground robots
+지상 로봇들과 실시간 환경 정보 공유
+
+Ground Robots — Autonomous Mission Execution
+
+지상 로봇 — 자율 임무 수행
+
+Wheeled Robots: Navigation, exploration, and supply transportation
+바퀴형 로봇: 경로 탐색, 환경 조사 및 물자 운반
+
+Legged Robots: Traversal and exploration of complex terrain
+다리형 로봇: 복잡하고 불규칙한 지형 이동 및 탐사
+
+Multi-Robot Cooperation: Information sharing and mutual assistance
+다중 로봇 협력: 정보 공유와 상호 지원을 통한 임무 수행
+
+Cooperative AI — Autonomous Decision-Making
+
+협력 인공지능 — 자율적인 의사결정
+
+Independent decision-making by individual robots
+개별 로봇의 독립적인 상황 판단 및 의사결정
+
+Dynamic task allocation based on robot capabilities and conditions
+로봇의 능력과 환경 조건에 따른 동적 임무 배분
+
+Decentralized cooperation and adaptive mission replanning
+분산형 자율 협력 및 상황 변화에 따른 임무 재계획
+
+3. Core Research Areas
+
+01. UAV-Based Situational Awareness
+
+드론 기반 통합 상황 인식
+
+Aerial perception, robot localization, obstacle and survivor detection, and real-time environmental information sharing.
+
+공중 환경 인식, 로봇 위치 추정, 장애물 및 생존자 탐지, 실시간 환경 정보 공유 기술을 연구합니다.
+
+02. Heterogeneous Multi-Robot Cooperation
+
+이기종 다중 로봇 자율 협력
+
+Autonomous cooperation, mutual assistance, and decentralized coordination among robots with different mobility and operational capabilities.
+
+서로 다른 이동 및 작업 능력을 가진 로봇들이 자율적으로 협력하고, 상호 지원하며, 분산적으로 임무를 조정하는 기술을 연구합니다.
+
+03. Autonomous Decision-Making & Task Allocation
+
+자율적인 의사결정 및 임무 배분
+
+Distributed decision-making, capability-aware task allocation, dynamic task reassignment, and adaptive mission planning.
+
+분산형 의사결정, 로봇의 능력을 고려한 임무 배분, 동적 임무 재조정 및 적응형 임무 계획 기술을 연구합니다.
+
+04. AI-Based Cooperative Intelligence
+
+AI 기반 협력 지능
+
+Multi-Agent Reinforcement Learning (MARL), Multi-Robot Path Planning, cooperative policy learning, and adaptive autonomous behavior.
+
+다중 에이전트 강화학습, 다중 로봇 경로 계획, 협력 정책 학습 및 환경 변화에 적응하는 자율 행동 기술을 연구합니다.
+
+4. Applications
+
+Autonomous Disaster Response
+
+자율 재난 대응 시스템
+
+Search & Rescue | 인명 탐색 및 구조 지원
+Autonomous survivor search and collaborative rescue assistance
+자율적인 생존자 탐색 및 로봇 간 협력 구조 지원
+
+Hazardous Area Exploration | 위험 지역 탐사
+Autonomous exploration of dangerous and inaccessible environments
+위험하거나 접근이 어려운 환경의 자율 탐사
+
+Collaborative Navigation | 협력 자율 주행
+Coordinated path planning and collision avoidance among multiple robots
+다중 로봇 간 협력 경로 계획 및 충돌 회피
+
+Adaptive Mission Execution | 적응형 임무 수행
+Dynamic mission adaptation in changing disaster environments
+변화하는 재난 환경에 따른 동적 임무 조정 및 수행
+
+5. Research Goal
+
+Autonomous Robots, Collective Intelligence.
+
+자율적으로 판단하는 로봇, 하나로 연결되는 집단 지능.
+
+We envision a system in which UAVs serve as the eyes of the team, while heterogeneous ground robots autonomously make decisions, share information, and complement each other's capabilities.
+
+드론이 전체 현장의 눈이 되고, 다양한 지상 로봇들이 자율적으로 판단하고 정보를 공유하며 서로의 부족한 능력을 보완하는 시스템을 지향합니다.
+
+Our ultimate goal is to develop an intelligent disaster response system where multiple robots operate together as a self-organizing, autonomous cooperative team.
+
+궁극적으로 여러 로봇이 스스로 조직되고 자율적으로 협력하는 하나의 유기적인 팀으로 작동하는 지능형 재난 대응 시스템을 개발하는 것이 목표입니다.
+
+E-MAIL : lsyk03@seoultech.ac.kr

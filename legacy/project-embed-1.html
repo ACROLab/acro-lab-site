@@ -1,0 +1,315 @@
+
+<div id="acro-project-1">
+  <style>
+    #acro-project-1 {
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      background: #0b1422;
+      color: #eef4fc;
+      border-radius: 16px;
+      overflow: hidden;
+      line-height: 1.7;
+    }
+    #acro-project-1 * { box-sizing: border-box; }
+    #acro-project-1 .hero {
+      padding: 48px 28px;
+      background: linear-gradient(125deg, #102b43, #0b1422);
+      border-bottom: 1px solid #284157;
+    }
+    #acro-project-1 .eyebrow {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6dd7e8;
+      font-weight: 700;
+    }
+    #acro-project-1 h1 {
+      font-size: clamp(26px, 4vw, 43px);
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+    #acro-project-1 .subtitle {
+      font-size: 16px;
+      color: #b3ccdd;
+    }
+    #acro-project-1 .content {
+      padding: 28px;
+    }
+    #acro-project-1 h2 {
+      font-size: 21px;
+      margin: 30px 0 12px;
+      color: #ffffff;
+    }
+    #acro-project-1 p {
+      font-size: 14px;
+      color: #b7c9db;
+      margin: 8px 0;
+    }
+    #acro-project-1 .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    #acro-project-1 .card {
+      background: #15283d;
+      border: 1px solid #2b465e;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    #acro-project-1 .card h3 {
+      font-size: 16px;
+      color: #7bd8e6;
+      margin: 0 0 10px;
+    }
+    #acro-project-1 .card p {
+      font-size: 13px;
+      margin: 0;
+    }
+    #acro-project-1 .result {
+      background: #13263a;
+      border: 1px solid #304b63;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 18px;
+    }
+    #acro-project-1 .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    #acro-project-1 .metric {
+      background: #0d1c2d;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    #acro-project-1 .metric strong {
+      display: block;
+      font-size: clamp(25px, 4vw, 38px);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    #acro-project-1 .metric span {
+      font-size: 12px;
+      color: #a9c1d2;
+    }
+    #acro-project-1 .accent {
+      color: #67e4bf !important;
+    }
+    #acro-project-1 .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-top: 18px;
+      gap: 8px;
+    }
+    #acro-project-1 .track {
+      height: 13px;
+      border-radius: 10px;
+      background: #253b51;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    #acro-project-1 .bar {
+      height: 100%;
+      border-radius: 10px;
+    }
+    #acro-project-1 .baseline {
+      width: 100%;
+      background: #f5ac67;
+    }
+    #acro-project-1 .cooperative {
+      width: 41.18%;
+      background: #59dfba;
+    }
+    #acro-project-1 .note {
+      border-left: 3px solid #59cfe5;
+      padding: 12px 16px;
+      background: #102236;
+      margin-top: 22px;
+    }
+    #acro-project-1 .footer {
+      padding: 20px 28px;
+      border-top: 1px solid #294158;
+      font-size: 12px;
+      color: #8ba7bd;
+    }
+    @media (max-width: 650px) {
+      #acro-project-1 .hero { padding: 30px 18px; }
+      #acro-project-1 .content { padding: 18px; }
+      #acro-project-1 .cards { grid-template-columns: 1fr; }
+      #acro-project-1 .metrics { grid-template-columns: 1fr 1fr; }
+      #acro-project-1 .metric { padding: 12px; }
+    }
+  </style>
+
+  <div class="hero">
+    <div class="eyebrow">ACRO LAB · PROJECT 01</div>
+    <h1>UAV–UGV<br>Cooperative Exploration</h1>
+    <div class="subtitle">
+      드론 선행 정찰 기반 지상 로봇 협력 자율 탐색
+    </div>
+    <p>
+      Autonomous Navigation · Active Reconnaissance ·
+      Shared Perception · Online Path Planning
+    </p>
+  </div>
+
+  <div class="content">
+    <h2>Research Objective | 연구 목표</h2>
+    <p>
+      This project investigates how UAV-based forward
+      reconnaissance can improve autonomous ground
+      robot exploration in unknown, complex environments.
+    </p>
+    <p>
+      드론이 지상 로봇의 예상 진행 경로와 주변 미관측
+      영역을 먼저 정찰하고, 획득한 정보를 공유하여
+      불필요한 우회 및 반복 탐색을 줄이는 것을 목표로 합니다.
+    </p>
+
+    <h2>Cooperative System | 협력 시스템</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>01. Ground Robot</h3>
+        <p>
+          360° local sensing with obstacle occlusion.
+          Autonomous exploration and branch-aware
+          path planning.
+        </p>
+        <p>
+          360° 센서로 주변을 관측하고,
+          좌우 통로와 미탐색 영역을 판단하며
+          드론을 기다리지 않고 주행합니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>02. Aerial Robot</h3>
+        <p>
+          Active reconnaissance of unknown areas
+          ahead of the UGV's planned route.
+        </p>
+        <p>
+          지상 로봇의 이동 경로 전방과 갈림길을
+          정찰하며, 새로운 정보를 얻을 수 있는
+          위치를 우선적으로 탐색합니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>03. Shared Mapping</h3>
+        <p>
+          Real-time fusion of local and aerial
+          observations for adaptive replanning.
+        </p>
+        <p>
+          두 로봇의 관측 결과를 통합하고,
+          이미 확인된 목표 부재 구역은 반복 탐색하지
+          않도록 경로를 갱신합니다.
+        </p>
+      </div>
+    </div>
+
+    <h2>Simulation Results | 실험 결과</h2>
+    <p>
+      Representative scenario A · Same maze and UGV
+      controller · Unknown target · 2D algorithm simulation
+    </p>
+
+    <div class="result">
+      <div class="metrics">
+        <div class="metric">
+          <strong>204 s</strong>
+          <span>UGV Only · 지상 로봇 단독</span>
+        </div>
+        <div class="metric">
+          <strong class="accent">84 s</strong>
+          <span>UAV + UGV · 드론 협력</span>
+        </div>
+        <div class="metric">
+          <strong>204 m</strong>
+          <span>UGV Only · 이동 거리</span>
+        </div>
+        <div class="metric">
+          <strong class="accent">84 m</strong>
+          <span>UAV + UGV · 이동 거리</span>
+        </div>
+      </div>
+
+      <div class="bar-label">
+        <span>UGV Only</span>
+        <span>204 s</span>
+      </div>
+      <div class="track">
+        <div class="bar baseline"></div>
+      </div>
+
+      <div class="bar-label">
+        <span>UAV + UGV</span>
+        <span>84 s</span>
+      </div>
+      <div class="track">
+        <div class="bar cooperative"></div>
+      </div>
+
+      <h2 class="accent">58.8% Faster Completion</h2>
+      <p>
+        In this scenario, cooperative reconnaissance
+        reduced both mission time and UGV travel
+        distance by 58.8%.
+      </p>
+      <p>
+        해당 대표 미로에서 드론 협력으로
+        임무 완료 시간과 지상 로봇 이동 거리가
+        각각 약 58.8% 감소했습니다.
+      </p>
+    </div>
+
+    <h2>Experimental Validation | 실험 조건 검증</h2>
+    <p>
+      Both experiments use the same maze, start,
+      hidden goal, UGV sensor, speed and controller.
+      The first 42 m of ground movement are identical.
+      The paths first diverge at 43 seconds.
+    </p>
+    <p>
+      두 실험은 같은 환경과 지상 로봇 알고리즘을
+      사용하며, 초기 42m의 이동 경로가 동일합니다.
+      드론의 관측 정보가 반영되면서 43초부터
+      이동 경로가 달라집니다.
+    </p>
+
+    <h2>Evaluation Scope | 평가 범위</h2>
+    <p>
+      Across six tested maze scenarios, cooperative
+      navigation was faster in five and slower in one.
+      The representative improvement is not a
+      universal performance guarantee.
+    </p>
+    <p>
+      총 6개 미로 중 5개에서 드론 협력이 빨랐고
+      1개에서는 더 느렸습니다.
+      위 수치는 대표 시나리오의 결과입니다.
+    </p>
+
+    <div class="note">
+      <strong>Simulation Limitations</strong>
+      <p>
+        This is a reproducible 2D algorithm experiment,
+        not a physical simulation in Gazebo, MuJoCo
+        or NVIDIA Isaac Sim.
+      </p>
+      <p>
+        본 결과는 2D 알고리즘 검증이며,
+        실제 로봇의 3차원 비행 동역학,
+        통신 지연, 센서 오차는 포함하지 않습니다.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    ACRO LAB · Autonomous Cooperative Robotics
+    <br>
+    PROJECT 01 — UAV-Assisted UGV Exploration
+  </div>
+</div>

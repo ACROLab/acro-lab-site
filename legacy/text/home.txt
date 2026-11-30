@@ -1,0 +1,31 @@
+Autonomous Cooperative Robotics Laboratory 
+
+ACRO Lab
+Robotics Tool Learning
+
+Learning robotics simulation & tools for  Autonomous Cooperative Robotics
+
+MATLAB
+
+Learning Matlab and Simulink for control robot
+
+ROS2 
+
+Learing Gazebo & SLAM & Nav2 & MoveIt
+
+
+
+Isaac Sim
+
+Learning Isaac Sim for robotics RL
+
+
+
+MuJoCo
+
+Learning Mujoco & YOLO for robot
+
+
+
+
+E-MAIL : lsyk03@seoultech.ac.kr

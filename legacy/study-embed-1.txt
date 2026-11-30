@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지능형 로봇공학 RPG 플래너 v16 (08.19 ~ 09.10 최신 반영)</title>
+    <!-- React, ReactDOM, Babel, Tailwind CSS, Confetti CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Pretendard', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: #f3f4fa; 
+            color: #1e293b; 
+        }
+        /* 스크롤바 디자인 */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #e8ebf7; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #b8bedd; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9fa8da; }
+        
+        /* 고정 축 레이아웃 */
+        .sticky-corner { position: sticky; top: 0; left: 0; z-index: 40; background-color: #d8dcf0 !important; }
+        .sticky-col-header { position: sticky; top: 0; z-index: 20; background-color: #edf0fa; }
+        .sticky-row-header { position: sticky; left: 0; z-index: 30; background-color: #f5f6fc !important; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        // 1. 타임 블록 시스템
+        const TIME_BLOCKS = [
+            { id: 'b1', name: '오전 1차', time: '09:00 ~ 11:00' },
+            { id: 'b2', name: '오전 2차', time: '11:00 ~ 13:00' },
+            { id: 'b3', name: '오후 1차', time: '14:00 ~ 16:00' },
+            { id: 'b4', name: '오후 2차', time: '16:00 ~ 18:00' },
+            { id: 'b5', name: '저녁 1차', time: '19:00 ~ 21:00' },
+            { id: 'b6', name: '저녁 2차', time: '21:00 ~ 23:00' },
+        ];
+
+        // 2. 신규 날짜 데이터 (08/19 ~ 09/10 총 23일)
+        const DATE_LIST = [
+            { date: '2026-08-19', monthDay: '08월 19일', dayOfWeek: '수', special: '' },
+            { date: '2026-08-20', monthDay: '08월 20일', dayOfWeek: '목', special: '' },
+            { date: '2026-08-21', monthDay: '08월 21일', dayOfWeek: '금', special: '' },
+            { date: '2026-08-22', monthDay: '08월 22일', dayOfWeek: '토', special: '' },
+            { date: '2026-08-23', monthDay: '08월 23일', dayOfWeek: '일', special: '' },
+            { date: '2026-08-24', monthDay: '08월 24일', dayOfWeek: '월', special: '' },
+            { date: '2026-08-25', monthDay: '08월 25일', dayOfWeek: '화', special: '' },
+            { date: '2026-08-26', monthDay: '08월 26일', dayOfWeek: '수', special: '' },
+            { date: '2026-08-27', monthDay: '08월 27일', dayOfWeek: '목', special: '' },
+            { date: '2026-08-28', monthDay: '08월 28일', dayOfWeek: '금', special: '' },
+            { date: '2026-08-29', monthDay: '08월 29일', dayOfWeek: '토', special: '가족 여행' },
+            { date: '2026-08-30', monthDay: '08월 30일', dayOfWeek: '일', special: '가족 여행' },
+            { date: '2026-08-31', monthDay: '08월 31일', dayOfWeek: '월', special: '가족 여행' },
+            { date: '2026-09-01', monthDay: '09월 01일', dayOfWeek: '화', special: '개강' },
+            { date: '2026-09-02', monthDay: '09월 02일', dayOfWeek: '수', special: '' },
+            { date: '2026-09-03', monthDay: '09월 03일', dayOfWeek: '목', special: '' },
+            { date: '2026-09-04', monthDay: '09월 04일', dayOfWeek: '금', special: '' },
+            { date: '2026-09-05', monthDay: '09월 05일', dayOfWeek: '토', special: '' },
+            { date: '2026-09-06', monthDay: '09월 06일', dayOfWeek: '일', special: '' },
+            { date: '2026-09-07', monthDay: '09월 07일', dayOfWeek: '월', special: '' },
+            { date: '2026-09-08', monthDay: '09월 08일', dayOfWeek: '화', special: '' },
+            { date: '2026-09-09', monthDay: '09월 09일', dayOfWeek: '수', special: '' },
+            { date: '2026-09-10', monthDay: '09월 10일', dayOfWeek: '목', special: '' },
+        ];
+
+        // 3. 최신 엑셀 이미지 기반 스케줄 태스크 데이터
+        const INITIAL_TASKS = [
+            // --- 08/19 (수) ---
+            { id: 't1', date: '2026-08-19', blockId: 'b1', title: '3장 예제, 3장 연습문제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't2', date: '2026-08-19', blockId: 'b2', title: '1장 예제, 연습문제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't3', date: '2026-08-19', blockId: 'b3', title: 'Motion Planning 3-2,3,4', category: 'Motion Planning', color: 'purple', xp: 40, completed: false },
+            { id: 't4', date: '2026-08-19', blockId: 'b4', title: 'Motion Planning 3-5,6,4-1,2', category: 'Motion Planning', color: 'purple', xp: 40, completed: false },
+            { id: 't5', date: '2026-08-19', blockId: 'b5', title: 'Motion Planning 4-3,5-1,2,3,4,5', category: 'Motion Planning', color: 'purple', xp: 50, completed: false },
+            { id: 't6', date: '2026-08-19', blockId: 'b6', title: '복습', category: 'Motion Planning', color: 'purple', xp: 20, completed: false },
+
+            // --- 08/20 (목) ---
+            { id: 't7', date: '2026-08-20', blockId: 'b1', title: '4장 예제, 4장 예제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't8', date: '2026-08-20', blockId: 'b2', title: '4장 예제, 연습문제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't9', date: '2026-08-20', blockId: 'b3', title: '4장 연습문제', category: '정역학', color: 'red', xp: 40, completed: false },
+
+            // --- 08/21 (금) ---
+            { id: 't10', date: '2026-08-21', blockId: 'b1', title: '4장 연습문제, 5장 예제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't11', date: '2026-08-21', blockId: 'b2', title: '4장 연습문제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't12', date: '2026-08-21', blockId: 'b3', title: 'Motion Planning 5-6,7,8,9,10,11', category: 'Motion Planning', color: 'purple', xp: 50, completed: false },
+            { id: 't13', date: '2026-08-21', blockId: 'b4', title: '복습', category: 'Motion Planning', color: 'purple', xp: 20, completed: false },
+            { id: 't14', date: '2026-08-21', blockId: 'b5', title: 'Motion Planning 5-12,13,14,15,16', category: 'Motion Planning', color: 'purple', xp: 50, completed: false },
+            { id: 't15', date: '2026-08-21', blockId: 'b6', title: '복습', category: 'Motion Planning', color: 'purple', xp: 20, completed: false },
+
+            // --- 08/22 (토) ---
+            { id: 't16', date: '2026-08-22', blockId: 'b1', title: '5장 연습문제', category: '정역학', color: 'red', xp: 30, completed: false },
+            { id: 't17', date: '2026-08-22', blockId: 'b2', title: '2장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+            { id: 't18', date: '2026-08-22', blockId: 'b3', title: 'Motion Planning 5-17,18,19,20,6-1', category: 'Motion Planning', color: 'purple', xp: 50, completed: false },
+            { id: 't19', date: '2026-08-22', blockId: 'b4', title: '복습', category: 'Motion Planning', color: 'purple', xp: 20, completed: false },
+            { id: 't20', date: '2026-08-22', blockId: 'b5', title: 'Motion Planning 6-2,3,4,5', category: 'Motion Planning', color: 'purple', xp: 40, completed: false },
+            { id: 't21', date: '2026-08-22', blockId: 'b6', title: '복습', category: 'Motion Planning', color: 'purple', xp: 20, completed: false },
+
+            // --- 08/23 (일) ---
+            { id: 't22', date: '2026-08-23', blockId: 'b1', title: '6장 예제, 6장 연습문제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't23', date: '2026-08-23', blockId: 'b2', title: '2장 연습문제, 3장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't24', date: '2026-08-23', blockId: 'b3', title: 'Motion Planning 6-6,7,8,9', category: 'Motion Planning', color: 'purple', xp: 40, completed: false },
+            { id: 't25', date: '2026-08-23', blockId: 'b4', title: '복습', category: 'Motion Planning', color: 'purple', xp: 20, completed: false },
+            { id: 't26', date: '2026-08-23', blockId: 'b5', title: 'Motion Planning 6-10, isaac sim 2-1', category: 'Motion Planning', color: 'purple', xp: 50, completed: false },
+            { id: 't27', date: '2026-08-23', blockId: 'b6', title: '복습', category: 'Motion Planning', color: 'purple', xp: 20, completed: false },
+
+            // --- 08/24 (월) ---
+            { id: 't28', date: '2026-08-24', blockId: 'b1', title: '6장 연습문제', category: '정역학', color: 'red', xp: 30, completed: false },
+            { id: 't29', date: '2026-08-24', blockId: 'b2', title: '3장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+            { id: 't30', date: '2026-08-24', blockId: 'b3', title: 'isaac sim 2-2', category: 'Isaac Sim', color: 'indigo', xp: 40, completed: false },
+            { id: 't31', date: '2026-08-24', blockId: 'b4', title: '복습', category: 'Isaac Sim', color: 'indigo', xp: 20, completed: false },
+            { id: 't32', date: '2026-08-24', blockId: 'b5', title: 'isaac sim 2-3', category: 'Isaac Sim', color: 'indigo', xp: 40, completed: false },
+            { id: 't33', date: '2026-08-24', blockId: 'b6', title: '복습', category: 'Isaac Sim', color: 'indigo', xp: 20, completed: false },
+
+            // --- 08/25 (화) ---
+            { id: 't34', date: '2026-08-25', blockId: 'b1', title: '6장 연습문제', category: '정역학', color: 'red', xp: 30, completed: false },
+            { id: 't35', date: '2026-08-25', blockId: 'b2', title: '3장 연습문제, 5장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't36', date: '2026-08-25', blockId: 'b3', title: 'isaac sim 3-1', category: 'Isaac Sim', color: 'indigo', xp: 40, completed: false },
+            { id: 't37', date: '2026-08-25', blockId: 'b4', title: '복습', category: 'Isaac Sim', color: 'indigo', xp: 20, completed: false },
+            { id: 't38', date: '2026-08-25', blockId: 'b5', title: 'isaac sim 3-2,4-1,2,3,5-1,2,3,4', category: 'Isaac Sim', color: 'indigo', xp: 60, completed: false },
+            { id: 't39', date: '2026-08-25', blockId: 'b6', title: '복습', category: 'Isaac Sim', color: 'indigo', xp: 20, completed: false },
+
+            // --- 08/26 (수) ---
+            { id: 't40', date: '2026-08-26', blockId: 'b1', title: '6장 연습문제, 7장 예제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't41', date: '2026-08-26', blockId: 'b2', title: '5장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+            { id: 't42', date: '2026-08-26', blockId: 'b3', title: 'VLA & LLM 1', category: 'VLA & LLM', color: 'fuchsia', xp: 40, completed: false },
+            { id: 't43', date: '2026-08-26', blockId: 'b4', title: '복습', category: 'VLA & LLM', color: 'fuchsia', xp: 20, completed: false },
+            { id: 't44', date: '2026-08-26', blockId: 'b5', title: 'VLA & LLM 2', category: 'VLA & LLM', color: 'fuchsia', xp: 40, completed: false },
+            { id: 't45', date: '2026-08-26', blockId: 'b6', title: '복습', category: 'VLA & LLM', color: 'fuchsia', xp: 20, completed: false },
+
+            // --- 08/27 (목) ---
+            { id: 't46', date: '2026-08-27', blockId: 'b1', title: '7장 예제, 7장 연습문제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't47', date: '2026-08-27', blockId: 'b2', title: '5장 연습문제, 6장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't48', date: '2026-08-27', blockId: 'b3', title: 'VLA & LLM 3', category: 'VLA & LLM', color: 'fuchsia', xp: 40, completed: false },
+            { id: 't49', date: '2026-08-27', blockId: 'b4', title: '복습', category: 'VLA & LLM', color: 'fuchsia', xp: 20, completed: false },
+            { id: 't50', date: '2026-08-27', blockId: 'b5', title: 'VLA & LLM 4', category: 'VLA & LLM', color: 'fuchsia', xp: 40, completed: false },
+            { id: 't51', date: '2026-08-27', blockId: 'b6', title: '복습', category: 'VLA & LLM', color: 'fuchsia', xp: 20, completed: false },
+
+            // --- 08/28 (금) ---
+            { id: 't52', date: '2026-08-28', blockId: 'b1', title: '7장 연습문제, 8장 예제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't53', date: '2026-08-28', blockId: 'b2', title: '6장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+            { id: 't54', date: '2026-08-28', blockId: 'b3', title: 'VLA & LLM 5', category: 'VLA & LLM', color: 'fuchsia', xp: 40, completed: false },
+            { id: 't55', date: '2026-08-28', blockId: 'b4', title: '복습', category: 'VLA & LLM', color: 'fuchsia', xp: 20, completed: false },
+            { id: 't56', date: '2026-08-28', blockId: 'b5', title: 'VLA & LLM 6', category: 'VLA & LLM', color: 'fuchsia', xp: 40, completed: false },
+            { id: 't57', date: '2026-08-28', blockId: 'b6', title: '복습', category: 'VLA & LLM', color: 'fuchsia', xp: 20, completed: false },
+
+            // --- 09/01 (화 - 개강) ---
+            { id: 't58', date: '2026-09-01', blockId: 'b5', title: '8장 예제, 8장 연습문제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't59', date: '2026-09-01', blockId: 'b6', title: '9장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+
+            // --- 09/02 (수) ---
+            { id: 't60', date: '2026-09-02', blockId: 'b5', title: '8장 연습문제, 9장 예제', category: '정역학', color: 'red', xp: 40, completed: false },
+            { id: 't61', date: '2026-09-02', blockId: 'b6', title: '10장 예제, 10장 연습문제', category: '수치해석', color: 'green', xp: 40, completed: false },
+
+            // --- 09/03 (목) ---
+            { id: 't62', date: '2026-09-03', blockId: 'b5', title: '1장 예제', category: '동역학', color: 'blue', xp: 30, completed: false },
+            { id: 't63', date: '2026-09-03', blockId: 'b6', title: '10장 연습문제, 11장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+
+            // --- 09/04 (금) ---
+            { id: 't64', date: '2026-09-04', blockId: 'b1', title: '1장 복습문제', category: '동역학', color: 'blue', xp: 30, completed: false },
+            { id: 't65', date: '2026-09-04', blockId: 'b2', title: '11장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+            { id: 't66', date: '2026-09-04', blockId: 'b3', title: '2장 예제', category: '동역학', color: 'blue', xp: 30, completed: false },
+            { id: 't67', date: '2026-09-04', blockId: 'b4', title: '14장 예제, 14장 연습문제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't68', date: '2026-09-04', blockId: 'b5', title: '2장 복습문제', category: '동역학', color: 'blue', xp: 30, completed: false },
+            { id: 't69', date: '2026-09-04', blockId: 'b6', title: '14장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+
+            // --- 09/05 (토) ---
+            { id: 't70', date: '2026-09-05', blockId: 'b1', title: '3장 예제', category: '동역학', color: 'blue', xp: 30, completed: false },
+            { id: 't71', date: '2026-09-05', blockId: 'b2', title: '14장 연습문제, 15장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't72', date: '2026-09-05', blockId: 'b3', title: '3장 복습문제', category: '동역학', color: 'blue', xp: 30, completed: false },
+            { id: 't73', date: '2026-09-05', blockId: 'b4', title: '15장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+            { id: 't74', date: '2026-09-05', blockId: 'b5', title: '4장 예제, 4장 복습문제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't75', date: '2026-09-05', blockId: 'b6', title: '15장 연습문제, 17장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+
+            // --- 09/06 (일) ---
+            { id: 't76', date: '2026-09-06', blockId: 'b1', title: '4장 복습문제, 5장 예제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't77', date: '2026-09-06', blockId: 'b2', title: '17장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+            { id: 't78', date: '2026-09-06', blockId: 'b3', title: '5장 예제, 5장 복습문제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't79', date: '2026-09-06', blockId: 'b4', title: '17장 연습문제, 22장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+            { id: 't80', date: '2026-09-06', blockId: 'b5', title: '5장 복습문제, 6장 예제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't81', date: '2026-09-06', blockId: 'b6', title: '22장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+
+            // --- 09/07 (월) ---
+            { id: 't82', date: '2026-09-07', blockId: 'b5', title: '6장 예제, 6장 복습문제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't83', date: '2026-09-07', blockId: 'b6', title: '22장 연습문제, 19장 예제', category: '수치해석', color: 'green', xp: 40, completed: false },
+
+            // --- 09/08 (화) ---
+            { id: 't84', date: '2026-09-08', blockId: 'b5', title: '6장 복습문제, 7장 예제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't85', date: '2026-09-08', blockId: 'b6', title: '19장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+
+            // --- 09/09 (수) ---
+            { id: 't86', date: '2026-09-09', blockId: 'b5', title: '7장 예제, 7장 복습문제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't87', date: '2026-09-09', blockId: 'b6', title: '19장 연습문제', category: '수치해석', color: 'green', xp: 30, completed: false },
+
+            // --- 09/10 (목) ---
+            { id: 't88', date: '2026-09-10', blockId: 'b5', title: '7장 복습문제, 8장 예제', category: '동역학', color: 'blue', xp: 40, completed: false },
+            { id: 't89', date: '2026-09-10', blockId: 'b6', title: '8장 복습문제, 8장 복습문제', category: '동역학', color: 'blue', xp: 40, completed: false },
+        ];
+
+        function App() {
+            // 저장소 키: 'study_rpg_tasks_v16_final_0910'
+            const [tasks, setTasks] = useState(() => {
+                const saved = localStorage.getItem('study_rpg_tasks_v16_final_0910');
+                return saved ? JSON.parse(saved) : INITIAL_TASKS;
+            });
+
+            const [activeTab, setActiveTab] = useState('grid');
+            const [selectedDate, setSelectedDate] = useState('2026-08-19');
+            const [weekFilter, setWeekFilter] = useState('ALL');
+
+            // 포모도로 몰입 타이머 State (50분 집중 / 10분 휴식)
+            const [timerSeconds, setTimerSeconds] = useState(50 * 60);
+            const [isTimerRunning, setIsTimerRunning] = useState(false);
+            const [timerMode, setTimerMode] = useState('work');
+
+            useEffect(() => {
+                localStorage.setItem('study_rpg_tasks_v16_final_0910', JSON.stringify(tasks));
+            }, [tasks]);
+
+            // 전체 경험치 및 레벨 연산
+            const completedXP = useMemo(() => tasks.filter(t => t.completed).reduce((sum, t) => sum + (t.xp || 0), 0), [tasks]);
+            const totalXP = useMemo(() => tasks.reduce((sum, t) => sum + (t.xp || 0), 0), [tasks]);
+            const currentLevel = useMemo(() => Math.min(Math.floor(completedXP / 180) + 1, 25), [completedXP]);
+            const levelProgress = useMemo(() => {
+                const currentLevelBase = (currentLevel - 1) * 180;
+                return Math.min(Math.floor(((completedXP - currentLevelBase) / 180) * 100), 100);
+            }, [completedXP, currentLevel]);
+
+            const TITLES = ['로봇공학 입문자', '기초수식 정복자', '정역학 마스터', '수치해석 분석가', '동역학 연구원', 'Isaac Sim 러너', 'VLA & LLM 탐험가', '지능로봇 그랜드마스터'];
+            const playerTitle = TITLES[Math.min(currentLevel - 1, TITLES.length - 1)];
+
+            // 6개 전공 과목별 실시간 EXP 연산
+            const subjectStats = useMemo(() => {
+                const categories = [
+                    { name: '정역학', icon: '🧱', gradient: 'from-[#f87171] to-[#ef4444]', cardBg: 'bg-[#fff5f5] border-[#fecaca] text-[#b91c1c]' },
+                    { name: '수치해석', icon: '📐', gradient: 'from-[#34d399] to-[#10b981]', cardBg: 'bg-[#f0fdf4] border-[#a7f3d0] text-[#047857]' },
+                    { name: '동역학', icon: '⚙️', gradient: 'from-[#60a5fa] to-[#3b82f6]', cardBg: 'bg-[#eff6ff] border-[#bfdbfe] text-[#1d4ed8]' },
+                    { name: 'Motion Planning', icon: '🤖', gradient: 'from-[#a855f7] to-[#9333ea]', cardBg: 'bg-[#faf5ff] border-[#e9d5ff] text-[#7e22ce]' },
+                    { name: 'Isaac Sim', icon: '💻', gradient: 'from-[#6366f1] to-[#4f46e5]', cardBg: 'bg-[#eef2ff] border-[#c7d2fe] text-[#4338ca]' },
+                    { name: 'VLA & LLM', icon: '🧠', gradient: 'from-[#ec4899] to-[#db2777]', cardBg: 'bg-[#fdf2f8] border-[#fbcfe8] text-[#be185d]' },
+                ];
+
+                return categories.map(cat => {
+                    const catTasks = tasks.filter(t => t.category === cat.name);
+                    const earnedXp = catTasks.filter(t => t.completed).reduce((sum, t) => sum + (t.xp || 0), 0);
+                    const totalXp = catTasks.reduce((sum, t) => sum + (t.xp || 0), 0);
+                    const percent = totalXp > 0 ? Math.round((earnedXp / totalXp) * 100) : 0;
+                    const doneCount = catTasks.filter(t => t.completed).length;
+                    const totalCount = catTasks.length;
+
+                    return { ...cat, earnedXp, totalXp, percent, doneCount, totalCount };
+                });
+            }, [tasks]);
+
+            // 주차 필터링
+            const filteredDates = useMemo(() => {
+                if (weekFilter === 'W1') return DATE_LIST.slice(0, 5); // 08.19 ~ 08.23
+                if (weekFilter === 'W2') return DATE_LIST.slice(5, 12); // 08.24 ~ 08.30
+                if (weekFilter === 'W3') return DATE_LIST.slice(12, 19); // 08.31 ~ 09.06
+                if (weekFilter === 'W4') return DATE_LIST.slice(19); // 09.07 ~ 09.10
+                return DATE_LIST;
+            }, [weekFilter]);
+
+            const toggleTaskComplete = (id) => {
+                setTasks(prev => prev.map(t => {
+                    if (t.id === id) {
+                        const nextState = !t.completed;
+                        if (nextState && typeof confetti === 'function') confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
+                        return { ...t, completed: nextState };
+                    }
+                    return t;
+                }));
+            };
+
+            const handleResetSchedule = () => {
+                if (confirm('모든 달성 현황을 초기화하고 원본 스케줄로 복원하시겠습니까?')) setTasks(INITIAL_TASKS);
+            };
+
+            useEffect(() => {
+                let interval = null;
+                if (isTimerRunning && timerSeconds > 0) {
+                    interval = setInterval(() => setTimerSeconds(s => s - 1), 1000);
+                } else if (timerSeconds === 0 && isTimerRunning) {
+                    setIsTimerRunning(false);
+                    alert(timerMode === 'work' ? '🎉 50분 집중 완료! 10분간 달콤한 휴식을 취하세요.' : '🔔 10분 휴식 완료! 다시 50분 집중을 시작하세요.');
+                    if (typeof confetti === 'function') confetti();
+                }
+                return () => clearInterval(interval);
+            }, [isTimerRunning, timerSeconds, timerMode]);
+
+            return (
+                <div className="min-h-screen flex flex-col bg-[#f3f4fa] text-[#1e293b]">
+                    
+                    {/* ===== [상단 고정 영역: 헤더 + 과목별 EXP 대시보드] ===== */}
+                    <div className="sticky top-0 z-50 bg-[#f8f9fd]/95 backdrop-blur-md border-b border-[#d8dceb] shadow-sm">
+                        {/* Header Banner */}
+                        <header className="border-b border-[#e9ebf5] px-4 py-2">
+                            <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-2">
+                                <div className="flex items-center gap-2.5">
+                                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#6366f1] flex items-center justify-center font-bold text-base shadow-sm text-white">🎓</div>
+                                    <div>
+                                        <h1 className="text-sm font-bold text-[#0f172a] flex items-center gap-1.5">
+                                            지능형 로봇공학 RPG 플래너
+                                            <span className="text-[10px] bg-[#ede9fe] text-[#6d28d9] border border-[#ddd6fe] px-2 py-0.5 rounded-full font-semibold">08.19 ~ 09.10</span>
+                                        </h1>
+                                        <p className="text-[10px] text-[#64748b]">정역학(🔴) · 수치해석(🟢) · 동역학(🔵) · 로봇전공(🟣) 달성 시스템</p>
+                                    </div>
+                                </div>
+
+                                {/* Total Level Bar */}
+                                <div className="bg-[#ffffff] border border-[#d8dceb] rounded-xl px-3 py-1.5 flex items-center gap-3 w-full lg:w-auto shadow-sm">
+                                    <div className="text-center min-w-[55px]">
+                                        <span className="bg-gradient-to-r from-[#7c3aed] to-[#6366f1] text-white font-black text-[10px] px-2 py-0.5 rounded shadow-sm">LV. {currentLevel}</span>
+                                        <p className="text-[9.5px] font-bold text-[#475569] mt-0.5">{playerTitle}</p>
+                                    </div>
+                                    <div className="flex-1 min-w-[150px]">
+                                        <div className="flex justify-between text-[10px] mb-0.5">
+                                            <span className="text-[#64748b] font-medium">전체 누적 EXP</span>
+                                            <span className="text-[#7c3aed] font-mono font-bold">{completedXP} / {totalXP} XP ({Math.round((completedXP / totalXP) * 100 || 0)}%)</span>
+                                        </div>
+                                        <div className="w-full bg-[#e8ebf7] h-2 rounded-full overflow-hidden p-0.5">
+                                            <div className="bg-gradient-to-r from-[#60a5fa] via-[#818cf8] to-[#c084fc] h-full rounded-full transition-all duration-500" style={{ width: `${levelProgress}%` }}></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+
+                        {/* Dashboard: 6개 전공 과목별 EXP 게이지 영역 */}
+                        <section className="px-4 py-1.5 bg-[#f8f9fd]">
+                            <div className="max-w-7xl mx-auto space-y-1">
+                                <div className="flex justify-between items-center">
+                                    <h2 className="text-[10px] font-bold text-[#64748b] uppercase tracking-wider flex items-center gap-1">
+                                        <span>🎯</span> 전공 과목별 EXP 달성 현황
+                                    </h2>
+                                    <span className="text-[9px] text-[#94a3b8] font-mono">복습 항목 과목별 자동 합산</span>
+                                </div>
+
+                                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+                                    {subjectStats.map(sub => (
+                                        <div key={sub.name} className={`${sub.cardBg} border rounded-xl px-2.5 py-1.5 space-y-1 shadow-sm relative overflow-hidden group`}>
+                                            <div className="flex justify-between items-center text-xs">
+                                                <span className="font-bold flex items-center gap-1 truncate text-[11px]">
+                                                    <span>{sub.icon}</span> {sub.name}
+                                                </span>
+                                                <span className="font-mono text-[10px] font-bold">{sub.percent}%</span>
+                                            </div>
+
+                                            <div className="w-full bg-[#ffffff]/90 h-1.5 rounded-full overflow-hidden p-0.5 border border-black/5">
+                                                <div 
+                                                    className={`bg-gradient-to-r ${sub.gradient} h-full rounded-full transition-all duration-500`} 
+                                                    style={{ width: `${sub.percent}%` }}
+                                                ></div>
+                                            </div>
+
+                                            <div className="flex justify-between text-[8.5px] opacity-80 font-mono font-semibold">
+                                                <span>{sub.earnedXp} / {sub.totalXp} XP</span>
+                                                <span>({sub.doneCount}/{sub.totalCount}개)</span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    {/* Navigation Bar */}
+                    <nav className="bg-[#ffffff] border-b border-[#d8dceb] px-4 py-2 shadow-sm">
+                        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+                            <div className="flex gap-2">
+                                <button onClick={() => setActiveTab('grid')} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === 'grid' ? 'bg-[#7c3aed] text-white shadow-sm' : 'text-[#64748b] hover:bg-[#eef0f9]'}`}>📅 전체 스케줄표</button>
+                                <button onClick={() => setActiveTab('daily')} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === 'daily' ? 'bg-[#7c3aed] text-white shadow-sm' : 'text-[#64748b] hover:bg-[#eef0f9]'}`}>📋 일별 퀘스트</button>
+                                <button onClick={() => setActiveTab('pomodoro')} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeTab === 'pomodoro' ? 'bg-[#7c3aed] text-white shadow-sm' : 'text-[#64748b] hover:bg-[#eef0f9]'}`}>⏱️ 몰입 타이머 (50분/10분)</button>
+                            </div>
+                            <button onClick={handleResetSchedule} className="text-xs text-[#64748b] hover:text-[#e11d48] border border-[#d0d5e8] px-2.5 py-1 rounded-lg transition-all font-semibold bg-[#fafbfe] hover:bg-[#ffe4e6]">🔄 원본 복원</button>
+                        </div>
+                    </nav>
+
+                    {/* Main Content Area */}
+                    <main className="flex-1 p-3.5 max-w-7xl mx-auto w-full">
+                        
+                        {/* TAB 1: GRID TIMETABLE */}
+                        {activeTab === 'grid' && (
+                            <div className="space-y-3">
+                                {/* 주차 필터 바 */}
+                                <div className="bg-[#ffffff] border border-[#d8dceb] rounded-xl p-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="text-[#64748b] font-bold ml-1">주차 선택:</span>
+                                        <button onClick={() => setWeekFilter('ALL')} className={`px-2.5 py-1 rounded-md font-semibold transition-all ${weekFilter === 'ALL' ? 'bg-[#7c3aed] text-white' : 'bg-[#eef0f9] text-[#475569] hover:bg-[#e0e3f5]'}`}>전체 보기 (23일)</button>
+                                        <button onClick={() => setWeekFilter('W1')} className={`px-2.5 py-1 rounded-md font-semibold transition-all ${weekFilter === 'W1' ? 'bg-[#7c3aed] text-white' : 'bg-[#eef0f9] text-[#475569] hover:bg-[#e0e3f5]'}`}>1주차 (08.19~23)</button>
+                                        <button onClick={() => setWeekFilter('W2')} className={`px-2.5 py-1 rounded-md font-semibold transition-all ${weekFilter === 'W2' ? 'bg-[#7c3aed] text-white' : 'bg-[#eef0f9] text-[#475569] hover:bg-[#e0e3f5]'}`}>2주차 (08.24~30)</button>
+                                        <button onClick={() => setWeekFilter('W3')} className={`px-2.5 py-1 rounded-md font-semibold transition-all ${weekFilter === 'W3' ? 'bg-[#7c3aed] text-white' : 'bg-[#eef0f9] text-[#475569] hover:bg-[#e0e3f5]'}`}>3주차 (08.31~09.06)</button>
+                                        <button onClick={() => setWeekFilter('W4')} className={`px-2.5 py-1 rounded-md font-semibold transition-all ${weekFilter === 'W4' ? 'bg-[#7c3aed] text-white' : 'bg-[#eef0f9] text-[#475569] hover:bg-[#e0e3f5]'}`}>4주차 (09.07~09.10)</button>
+                                    </div>
+                                    <span className="text-[11px] text-[#7c3aed] font-medium mr-2">👉 표를 좌우로 스크롤하여 전체 일정을 확인하세요.</span>
+                                </div>
+
+                                {/* 스크롤 가능한 테이블 컨테이너 */}
+                                <div className="border border-[#d8dceb] rounded-xl overflow-x-auto shadow-sm bg-[#ffffff]">
+                                    <table 
+                                        className="text-center border-collapse"
+                                        style={{ 
+                                            minWidth: filteredDates.length > 7 ? `${filteredDates.length * 150 + 120}px` : '100%',
+                                            width: filteredDates.length > 7 ? `${filteredDates.length * 150 + 120}px` : '100%' 
+                                        }}
+                                    >
+                                        <thead>
+                                            {/* Header Row 1: 날짜 및 요일 */}
+                                            <tr>
+                                                <th className="sticky-corner w-28 min-w-[112px] max-w-[112px] border-b border-r border-[#d8dceb] p-2 text-xs font-bold text-[#475569] whitespace-nowrap">
+                                                    시간 \ 날짜
+                                                </th>
+                                                {filteredDates.map(d => (
+                                                    <th 
+                                                        key={d.date} 
+                                                        className="sticky-col-header border-b border-r border-[#d8dceb] p-2 text-xs font-bold text-[#0f172a] w-[150px] min-w-[150px]"
+                                                    >
+                                                        <div className="whitespace-nowrap font-bold">{d.monthDay}</div>
+                                                        <div className={`text-[11px] font-semibold mt-0.5 ${d.dayOfWeek === '토' ? 'text-blue-600' : d.dayOfWeek === '일' ? 'text-rose-600' : 'text-slate-500'}`}>
+                                                            ({d.dayOfWeek})
+                                                        </div>
+                                                    </th>
+                                                ))}
+                                            </tr>
+                                            {/* Header Row 2: 중요 일정 */}
+                                            <tr>
+                                                <th className="sticky-row-header w-28 min-w-[112px] max-w-[112px] border-b border-r border-[#d8dceb] py-1 px-1 text-xs font-bold text-[#d97706] whitespace-nowrap">
+                                                    중요 일정
+                                                </th>
+                                                {filteredDates.map(d => (
+                                                    <th 
+                                                        key={`sp-${d.date}`} 
+                                                        className={`border-b border-r border-[#d8dceb] py-1 px-1 text-xs font-bold w-[150px] min-w-[150px] ${d.special ? 'bg-[#fef3c7] text-[#92400e]' : 'text-[#94a3b8]'}`}
+                                                    >
+                                                        {d.special || '-'}
+                                                    </th>
+                                                ))}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {TIME_BLOCKS.map(block => (
+                                                <tr key={block.id} className="min-h-[85px]">
+                                                    {/* 좌측 시간축 고정 */}
+                                                    <td className="sticky-row-header w-28 min-w-[112px] max-w-[112px] border-b border-r border-[#d8dceb] px-2 py-3 text-center align-middle whitespace-nowrap shadow-[1px_0_3px_rgba(0,0,0,0.04)]">
+                                                        <div className="font-bold text-xs text-[#7c3aed]">{block.name}</div>
+                                                        <div className="text-[10px] font-mono text-[#64748b] mt-0.5 tracking-tight">{block.time}</div>
+                                                    </td>
+
+                                                    {/* 스케줄 데이터 셀 */}
+                                                    {filteredDates.map(d => {
+                                                        const cellTasks = tasks.filter(t => t.date === d.date && t.blockId === block.id);
+                                                        return (
+                                                            <td 
+                                                                key={`${d.date}-${block.id}`} 
+                                                                className={`border-b border-r border-[#e8ecf8] p-2 align-top text-left w-[150px] min-w-[150px] ${d.special ? 'bg-[#fafaff]/60' : 'hover:bg-[#f8f9fd]'}`}
+                                                            >
+                                                                {cellTasks.length === 0 ? (
+                                                                    <div className="text-[#a0aec0] text-xs italic text-center pt-5">
+                                                                        {d.special ? d.special : ''}
+                                                                    </div>
+                                                                ) : (
+                                                                    <div className="space-y-1.5">
+                                                                        {cellTasks.map(task => {
+                                                                            let colorStyle = 'bg-[#faf5ff] border-[#e9d5ff] text-[#7e22ce]';
+                                                                            if (task.color === 'red') colorStyle = 'bg-[#fff5f5] border-[#fecaca] text-[#b91c1c]';
+                                                                            if (task.color === 'green') colorStyle = 'bg-[#f0fdf4] border-[#a7f3d0] text-[#047857]';
+                                                                            if (task.color === 'blue') colorStyle = 'bg-[#eff6ff] border-[#bfdbfe] text-[#1d4ed8]';
+                                                                            if (task.color === 'indigo') colorStyle = 'bg-[#eef2ff] border-[#c7d2fe] text-[#4338ca]';
+                                                                            if (task.color === 'fuchsia') colorStyle = 'bg-[#fdf2f8] border-[#fbcfe8] text-[#be185d]';
+                                                                            
+                                                                            return (
+                                                                                <div 
+                                                                                    key={task.id} 
+                                                                                    className={`p-2 rounded-lg border text-[11px] transition-all shadow-sm ${colorStyle} ${task.completed ? 'opacity-40 line-through grayscale' : 'hover:shadow hover:scale-[1.01]'}`}
+                                                                                >
+                                                                                    <div className="flex items-start gap-1.5">
+                                                                                        <input 
+                                                                                            type="checkbox" 
+                                                                                            checked={task.completed} 
+                                                                                            onChange={() => toggleTaskComplete(task.id)} 
+                                                                                            className="mt-0.5 shrink-0 rounded cursor-pointer accent-[#7c3aed]" 
+                                                                                        />
+                                                                                        <span className="font-semibold leading-snug flex-1 break-keep text-[11px]">
+                                                                                            {task.title}
+                                                                                        </span>
+                                                                                    </div>
+                                                                                    <div className="flex justify-between items-center mt-1 pt-1 border-t border-black/5 text-[9.5px] opacity-85 font-medium whitespace-nowrap">
+                                                                                        <span className="truncate max-w-[75px]">{task.category}</span>
+                                                                                        <span className="font-bold shrink-0">+{task.xp} XP</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            );
+                                                                        })}
+                                                                    </div>
+                                                                )}
+                                                            </td>
+                                                        );
+                                                    })}
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 2: DAILY QUEST */}
+                        {activeTab === 'daily' && (
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                <div className="bg-[#ffffff] border border-[#d8dceb] rounded-2xl p-4 space-y-2 shadow-sm">
+                                    <h3 className="font-bold text-sm text-[#0f172a] mb-2.5">📅 날짜 선택</h3>
+                                    <div className="space-y-1 max-h-[580px] overflow-y-auto pr-1">
+                                        {DATE_LIST.map(d => {
+                                            const dayTasks = tasks.filter(t => t.date === d.date);
+                                            const isSelected = selectedDate === d.date;
+                                            return (
+                                                <button key={d.date} onClick={() => setSelectedDate(d.date)} className={`w-full p-2.5 rounded-xl text-left text-xs transition-all flex justify-between items-center border ${isSelected ? 'bg-[#7c3aed] border-[#7c3aed] text-white font-bold shadow-sm' : 'bg-[#fafaff] border-[#e2e6f3] text-[#475569] hover:bg-[#eef0f9]'}`}>
+                                                    <span>{d.monthDay} ({d.dayOfWeek}) {d.special && `⭐`}</span>
+                                                    <span className="text-[11px] font-mono font-semibold">{dayTasks.filter(t=>t.completed).length}/{dayTasks.length}</span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                                <div className="md:col-span-2 bg-[#ffffff] border border-[#d8dceb] rounded-2xl p-5 space-y-3.5 shadow-sm">
+                                    {(() => {
+                                        const currentDateObj = DATE_LIST.find(d => d.date === selectedDate);
+                                        const dayTasks = tasks.filter(t => t.date === selectedDate);
+                                        return (
+                                            <>
+                                                <div className="border-b border-[#eceff8] pb-3">
+                                                    <h2 className="text-lg font-bold text-[#0f172a]">{currentDateObj?.monthDay} 퀘스트 보드</h2>
+                                                    {currentDateObj?.special && <p className="text-xs text-[#d97706] font-semibold mt-0.5">특별 일정: {currentDateObj.special}</p>}
+                                                </div>
+                                                {dayTasks.length === 0 ? (
+                                                    <div className="py-12 text-center text-[#94a3b8] text-sm">
+                                                        {currentDateObj?.special === '가족 여행' ? '✈️ 가족 여행 일정입니다! 푹 쉬며 힐링하세요.' : '일정이 없습니다. 달콤한 휴식을 취하세요!'}
+                                                    </div>
+                                                ) : (
+                                                    <div className="space-y-2.5">
+                                                        {TIME_BLOCKS.map(block => {
+                                                            const blockTasks = dayTasks.filter(t => t.blockId === block.id);
+                                                            if (blockTasks.length === 0) return null;
+                                                            return (
+                                                                <div key={block.id} className="bg-[#fafaff] border border-[#e2e6f3] rounded-xl p-3">
+                                                                    <div className="text-xs font-bold text-[#7c3aed] mb-1.5">{block.name} ({block.time})</div>
+                                                                    <div className="space-y-1.5">
+                                                                        {blockTasks.map(task => (
+                                                                            <div key={task.id} className={`p-2.5 rounded-lg border flex items-center gap-2.5 transition-all ${task.completed ? 'bg-[#eef0f9] border-[#d8dceb] text-[#94a3b8] line-through' : 'bg-white border-[#d8dceb] text-[#1e293b] shadow-sm'}`}>
+                                                                                <input type="checkbox" checked={task.completed} onChange={() => toggleTaskComplete(task.id)} className="w-4 h-4 rounded cursor-pointer accent-[#7c3aed]" />
+                                                                                <div className="flex-1">
+                                                                                    <p className="font-semibold text-xs">{task.title}</p>
+                                                                                    <p className="text-[10px] text-[#64748b] font-mono">{task.category}</p>
+                                                                                </div>
+                                                                                <span className="text-[11px] bg-[#ede9fe] text-[#6d28d9] border border-[#ddd6fe] px-2 py-0.5 rounded-md font-mono font-bold">+{task.xp} XP</span>
+                                                                            </div>
+                                                                        ))}
+                                                                    </div>
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                )}
+                                            </>
+                                        );
+                                    })()}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 3: POMODORO TIMER */}
+                        {activeTab === 'pomodoro' && (
+                            <div className="max-w-xl mx-auto bg-[#ffffff] border border-[#d8dceb] rounded-3xl p-8 text-center space-y-5 shadow-sm mt-6">
+                                <div className="inline-block px-3 py-1 bg-[#ede9fe] text-[#6d28d9] border border-[#ddd6fe] rounded-full text-xs font-bold">
+                                    ⏱️ 50분 몰입 집중 / 10분 휴식 모드
+                                </div>
+
+                                <div className="font-mono text-6xl font-black text-[#0f172a] bg-[#fafaff] border border-[#d8dceb] py-8 rounded-2xl shadow-inner tracking-widest">
+                                    {Math.floor(timerSeconds / 60).toString().padStart(2, '0')}:{(timerSeconds % 60).toString().padStart(2, '0')}
+                                </div>
+
+                                <div className="flex justify-center gap-3">
+                                    <button 
+                                        onClick={() => setIsTimerRunning(!isTimerRunning)} 
+                                        className={`px-7 py-2.5 rounded-xl font-bold text-sm transition-all shadow-sm ${isTimerRunning ? 'bg-[#f43f5e] hover:bg-[#e11d48] text-white' : 'bg-[#7c3aed] hover:bg-[#6d28d9] text-white'}`}
+                                    >
+                                        {isTimerRunning ? '⏸️ 일시정지' : '▶️ 집중 타이머 시작'}
+                                    </button>
+                                    <button 
+                                        onClick={() => {
+                                            setIsTimerRunning(false);
+                                            setTimerSeconds(timerMode === 'work' ? 50 * 60 : 10 * 60);
+                                        }}
+                                        className="px-4 py-2.5 bg-[#fafaff] hover:bg-[#eef0f9] text-[#475569] rounded-xl font-semibold text-sm border border-[#d8dceb]"
+                                    >
+                                        🔄 리셋
+                                    </button>
+                                </div>
+
+                                <div className="flex justify-center gap-2 pt-3 border-t border-[#eceff8] text-xs">
+                                    <button 
+                                        onClick={() => { 
+                                            setTimerMode('work'); 
+                                            setTimerSeconds(50 * 60); 
+                                            setIsTimerRunning(false); 
+                                        }} 
+                                        className={`px-4 py-1.5 rounded-lg font-bold transition-all ${timerMode === 'work' ? 'bg-[#7c3aed] text-white shadow-sm' : 'bg-[#fafaff] text-[#475569] hover:bg-[#eef0f9]'}`}
+                                    >
+                                        50분 집중
+                                    </button>
+                                    <button 
+                                        onClick={() => { 
+                                            setTimerMode('rest'); 
+                                            setTimerSeconds(10 * 60); 
+                                            setIsTimerRunning(false); 
+                                        }} 
+                                        className={`px-4 py-2 rounded-lg font-bold transition-all ${timerMode === 'rest' ? 'bg-[#10b981] text-white shadow-sm' : 'bg-[#fafaff] text-[#475569] hover:bg-[#eef0f9]'}`}
+                                    >
+                                        10분 휴식
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+                </div>
+            );
+        }
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
