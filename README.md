@@ -24,3 +24,6 @@ ACRO Lab is a personal undergraduate research and learning site, not an official
 
 ## Web-first publication
 Publish substantive text, accessible tables, data-derived charts and approved images/videos directly in the relevant HTML pages. PDFs are optional archival or print copies, not the primary way to read research or CV content. Label diagrams and reference images separately from actual experimental evidence. Preserve original private records and avoid publishing unapproved metrics or designs.
+
+## Minimal-link navigation
+Main navigation: Home (brand), About, Research, Learning, Progress, Portfolio, CV. Reports, Experiments, Publications, Updates and Archive are reached through Research records. Avoid repeated footer, download and cross-navigation link clusters. Place full content and media inline, keep only necessary navigation, attribution, GitHub profile in CV, and optional PDF copies in Reports. Preserve legacy originals.
