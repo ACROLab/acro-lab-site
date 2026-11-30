@@ -21,3 +21,6 @@ Public-safe availability flags are stored in data/research.json. Never publish p
 
 ## Undergraduate academic portfolio
 ACRO Lab is a personal undergraduate research and learning site, not an official university laboratory. Preserve the integrated learning pages, public CV and portfolio PDFs in documents/, and historical legacy/ archives. Keep full private originals, private contacts, student IDs, unpublished detailed designs and raw logs off this public repo. Distinguish dated experiments, failures, proposals and current status. Do not replace the integrated pages with placeholders.
+
+## Web-first publication
+Publish substantive text, accessible tables, data-derived charts and approved images/videos directly in the relevant HTML pages. PDFs are optional archival or print copies, not the primary way to read research or CV content. Label diagrams and reference images separately from actual experimental evidence. Preserve original private records and avoid publishing unapproved metrics or designs.
