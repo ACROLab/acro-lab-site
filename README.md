@@ -33,3 +33,6 @@ Use the shared responsive visual design and inline concept illustrations, eviden
 
 ## Editorial design standard
 Use a white background, dark navy hero and restrained teal accent, consistent typography and whitespace. Prefer open reading sections over nested cards, subtle borders over shadows, clear figure captions, and avoid repeating introductions, status labels, or placeholder cards. Preserve actual research content, evidence and navigation.
+
+## Integrated research archive export
+Merged supplied ACRO_Lab_Site_Export.zip (23 pages, version 2, source commit f5311c56941f849d65a2e72b3cb7a291a341dce5). Preserve dated evidence, distinguish Go2 11-rollout audit from 11-26 evaluation, ATAP synthetic tests from field validation. Six linked PDF originals are owner-access documents; no private Library URLs or original PDFs published. No duplicate site tree.
