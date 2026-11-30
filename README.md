@@ -18,3 +18,6 @@ Public-safe availability flags are stored in data/research.json. Never publish p
 
 ## Original site archive
 `legacy/` preserves the user-supplied public extraction (2026-11-30): 10 page texts, 15 image assets, 3 MP4 videos and two embedded content sources. Do not delete or replace it in routine updates. Raw browser HTML with runtime metadata was intentionally excluded. Study code is downloadable text, not executable on this origin. Missing header image remains unverified. Original Google Sites is unchanged.
+
+## Undergraduate academic portfolio
+ACRO Lab is a personal undergraduate research and learning site, not an official university laboratory. Preserve the integrated learning pages, public CV and portfolio PDFs in documents/, and historical legacy/ archives. Keep full private originals, private contacts, student IDs, unpublished detailed designs and raw logs off this public repo. Distinguish dated experiments, failures, proposals and current status. Do not replace the integrated pages with placeholders.
