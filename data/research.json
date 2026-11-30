@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "checkedDate": "2026-11-30",
+  "projects": [
+    {
+      "id": "1",
+      "statusAvailable": true,
+      "mediaAvailable": true,
+      "reportVerified": true,
+      "driveMatch": true,
+      "reportDate": "2026-11-30",
+      "publication": "restricted"
+    },
+    {
+      "id": "2",
+      "statusAvailable": true,
+      "mediaAvailable": true,
+      "reportVerified": true,
+      "driveMatch": true,
+      "reportDate": "2026-11-30",
+      "publication": "restricted"
+    },
+    {
+      "id": "3",
+      "statusAvailable": true,
+      "mediaAvailable": true,
+      "reportVerified": true,
+      "driveMatch": true,
+      "reportDate": "2026-11-30",
+      "publication": "restricted"
+    },
+    {
+      "id": "4",
+      "statusAvailable": true,
+      "mediaAvailable": true,
+      "reportVerified": true,
+      "driveMatch": true,
+      "reportDate": "2026-11-30",
+      "publication": "restricted"
+    },
+    {
+      "id": "5",
+      "statusAvailable": true,
+      "mediaAvailable": true,
+      "reportVerified": true,
+      "driveMatch": true,
+      "reportDate": "2026-11-30",
+      "publication": "restricted"
+    }
+  ],
+  "publicReports": [],
+  "publicMedia": [],
+  "publicOutputs": [],
+  "publicUpdates": []
+}
