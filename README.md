@@ -12,3 +12,6 @@ Independent public site. The original Google Sites and private research reposito
 Only publicly approved research content. Never publish private logs, credentials, personal information or unpublished inventions without approval. Research goals must not be represented as results. Verify claims against original evidence and include dates, provenance and limitations. Retain change history in Git. Automated research-data ingestion is not configured yet.
 
 GitHub Pages: Settings → Pages → Source → GitHub Actions. Pushes to main trigger deployment.
+
+## Research integration
+Public-safe availability flags are stored in data/research.json. Never publish private PDF bytes, private links, IDs, raw logs, unpublished algorithms or personal information, including in Git history. Only individually approved public material may be linked. Original Google Sites and private research storage remain separate. A successful source read does not mean an experiment succeeded or is running. AI updates this projection with connected tools; GitHub Pages deploys main changes.
