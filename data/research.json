@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedDate": "2026-11-30",
+  "checkedDate": "2026-12-01",
   "projects": [
     {
       "id": "1",
@@ -8,8 +8,8 @@
       "mediaAvailable": true,
       "reportVerified": true,
       "driveMatch": true,
-      "reportDate": "2026-11-30",
-      "publication": "restricted"
+      "reportDate": "2026-12-01",
+      "publication": "public_summary_private_original"
     },
     {
       "id": "2",
@@ -17,8 +17,8 @@
       "mediaAvailable": true,
       "reportVerified": true,
       "driveMatch": true,
-      "reportDate": "2026-11-30",
-      "publication": "restricted"
+      "reportDate": "2026-12-01",
+      "publication": "public_summary_private_original"
     },
     {
       "id": "3",
@@ -26,17 +26,17 @@
       "mediaAvailable": true,
       "reportVerified": true,
       "driveMatch": true,
-      "reportDate": "2026-11-30",
-      "publication": "restricted"
+      "reportDate": "2026-12-01",
+      "publication": "public_summary_private_original"
     },
     {
       "id": "4",
       "statusAvailable": true,
-      "mediaAvailable": true,
+      "mediaAvailable": false,
       "reportVerified": true,
       "driveMatch": true,
-      "reportDate": "2026-11-30",
-      "publication": "restricted"
+      "reportDate": "2026-12-01",
+      "publication": "public_summary_private_original"
     },
     {
       "id": "5",
@@ -44,12 +44,74 @@
       "mediaAvailable": true,
       "reportVerified": true,
       "driveMatch": true,
-      "reportDate": "2026-11-30",
-      "publication": "restricted"
+      "reportDate": "2026-12-01",
+      "publication": "public_summary_private_original"
     }
   ],
-  "publicReports": [],
+  "publicReports": [
+    {
+      "id": "1",
+      "projectId": "1",
+      "title": "Project 1 공개용 연구보고서",
+      "url": "documents/reports/project-1.pdf",
+      "date": "2026-12-01",
+      "slot": "manual-165437",
+      "createdAt": "2026-12-01T16:54:37+09:00",
+      "sizeBytes": 71675,
+      "scope": "public summary"
+    },
+    {
+      "id": "2",
+      "projectId": "2",
+      "title": "Project 2 공개용 연구보고서",
+      "url": "documents/reports/project-2.pdf",
+      "date": "2026-12-01",
+      "slot": "manual-165437",
+      "createdAt": "2026-12-01T16:54:37+09:00",
+      "sizeBytes": 72012,
+      "scope": "public summary"
+    },
+    {
+      "id": "3",
+      "projectId": "3",
+      "title": "Project 3 공개용 연구보고서",
+      "url": "documents/reports/project-3.pdf",
+      "date": "2026-12-01",
+      "slot": "manual-165437",
+      "createdAt": "2026-12-01T16:54:37+09:00",
+      "sizeBytes": 71414,
+      "scope": "public summary"
+    },
+    {
+      "id": "4",
+      "projectId": "4",
+      "title": "Project 4 공개용 연구보고서",
+      "url": "documents/reports/project-4.pdf",
+      "date": "2026-12-01",
+      "slot": "manual-165437",
+      "createdAt": "2026-12-01T16:54:37+09:00",
+      "sizeBytes": 76879,
+      "scope": "public summary"
+    },
+    {
+      "id": "5",
+      "projectId": "5",
+      "title": "Project 5 공개용 연구보고서",
+      "url": "documents/reports/project-5.pdf",
+      "date": "2026-12-01",
+      "slot": "manual-165437",
+      "createdAt": "2026-12-01T16:54:37+09:00",
+      "sizeBytes": 74147,
+      "scope": "public summary"
+    }
+  ],
   "publicMedia": [],
   "publicOutputs": [],
-  "publicUpdates": []
+  "publicUpdates": [
+    {
+      "date": "2026-12-01",
+      "slot": "manual-165437",
+      "summary": "프로젝트 1~5 공개용 최신 보고서 및 연구 기록 갱신"
+    }
+  ]
 }
