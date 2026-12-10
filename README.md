@@ -36,3 +36,6 @@ Use a white background, dark navy hero and restrained teal accent, consistent ty
 
 ## Integrated research archive export
 Merged supplied ACRO_Lab_Site_Export.zip (23 pages, version 2, source commit f5311c56941f849d65a2e72b3cb7a291a341dce5). Preserve dated evidence, distinguish Go2 11-rollout audit from 11-26 evaluation, ATAP synthetic tests from field validation. Six linked PDF originals are owner-access documents; no private Library URLs or original PDFs published. No duplicate site tree.
+
+## Automated public-safe sync (2026-12-10)
+`data/automation.json` is a separate public-safe feed; `assets/research.js` renders its checked date, availability flags, and exactly approved text updates on research, progress, reports, updates and individual project pages. Historical `data/research.json`, public PDFs, prior content and publication dates remain unchanged. The sync must read only the approved private publication queue and availability flags; never expose private data, raw evidence, paths or unpublished results. This feed is not live robot activity. The existing Pages workflow deploys on main pushes. Full local research report PDF/media generation and approved binary release are separate; no automatic binary release is implied.
