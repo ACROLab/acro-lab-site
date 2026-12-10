@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "checkedDate": "2026-12-10",
+  "projects": [
+    {
+      "id": "1",
+      "recordAvailable": true,
+      "mediaIndexAvailable": true,
+      "reportListed": true
+    },
+    {
+      "id": "2",
+      "recordAvailable": true,
+      "mediaIndexAvailable": true,
+      "reportListed": true
+    },
+    {
+      "id": "3",
+      "recordAvailable": null,
+      "mediaIndexAvailable": true,
+      "reportListed": true
+    },
+    {
+      "id": "4",
+      "recordAvailable": true,
+      "mediaIndexAvailable": true,
+      "reportListed": true
+    },
+    {
+      "id": "5",
+      "recordAvailable": true,
+      "mediaIndexAvailable": true,
+      "reportListed": true
+    }
+  ],
+  "approvedUpdates": []
+}
