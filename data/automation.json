@@ -16,7 +16,7 @@
     },
     {
       "id": "3",
-      "recordAvailable": null,
+      "recordAvailable": false,
       "mediaIndexAvailable": true,
       "reportListed": true
     },
